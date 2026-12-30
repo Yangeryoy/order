@@ -11,12 +11,12 @@ body{margin:0;padding:0;font-family:-apple-system,"PingFang TC","Microsoft Jheng
 .home-hd{background:#1e293b;color:#fff;padding:16px 16px 14px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .home-hd-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:19px;font-weight:800}
 .home-hd-s{font-size:13px;color:#cbd5e1;margin-top:4px}
-.home-bd{flex:1;padding:22px 16px;max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px;justify-content:center}
-.v-card{background:#fff;border:2px solid #cbd5e1;border-radius:16px;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;box-shadow:0 3px 10px rgba(15,23,42,.06);text-align:left}
+.home-bd{flex:1;padding:18px 16px;max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.v-card{background:#fff;border:2px solid #cbd5e1;border-radius:16px;padding:18px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;box-shadow:0 3px 10px rgba(15,23,42,.06);text-align:left}
 .v-card:active{transform:scale(.98);border-color:#0f766e;background:#f0fdfa}
-.v-card-l{display:flex;flex-direction:column;gap:5px}
-.v-name{font-size:21px;font-weight:800;color:#000}
-.v-desc{font-size:13.5px;color:#475569;font-weight:600}
+.v-card-l{display:flex;flex-direction:column;gap:4px}
+.v-name{font-size:20px;font-weight:800;color:#000}
+.v-desc{font-size:13px;color:#475569;font-weight:600}
 .v-badge{background:#0f766e;color:#fff;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
 .v-badge.empty{background:#e2e8f0;color:#475569}
 .home-ft{text-align:center;font-size:12px;color:#64748b;padding:14px}
@@ -71,6 +71,7 @@ body{margin:0;padding:0;font-family:-apple-system,"PingFang TC","Microsoft Jheng
 .scr-ft{background:#fff;border-top:1px solid #cbd5e1;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px}
 .img-wrap{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:8px;text-align:center}
 .img-wrap img{width:100%;height:auto;display:block;border-radius:4px}
+.txt-out{width:100%;min-height:240px;padding:14px;font-size:calc(17px * var(--nm-scale));line-height:1.6;font-weight:700;color:#000;background:#fff;border:2px solid #cbd5e1;border-radius:10px;resize:none;font-family:inherit}
 .tip-box{background:#fef3c7;color:#92400e;font-size:13px;padding:9px 12px;border-radius:8px;margin-bottom:10px;font-weight:600}
 .ts{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.94);color:#fff;padding:8px 16px;border-radius:20px;font-size:13.5px;z-index:70;opacity:0;pointer-events:none}
 .ts.show{opacity:1}
@@ -107,6 +108,20 @@ body{margin:0;padding:0;font-family:-apple-system,"PingFang TC","Microsoft Jheng
           <div class="v-desc" id="vDesc_cs">乾貨調味・耐熱袋・白米（32項）</div>
         </div>
         <span class="v-badge empty" id="vBadge_cs">0 項</span>
+      </button>
+      <button type="button" class="v-card" onclick="openVendor('tw')">
+        <div class="v-card-l">
+          <div class="v-name">4. 天味（文字）</div>
+          <div class="v-desc" id="vDesc_tw">鯛魚片・扇貝・貴妃鮑（3項）</div>
+        </div>
+        <span class="v-badge empty" id="vBadge_tw">0 項</span>
+      </button>
+      <button type="button" class="v-card" onclick="openVendor('ty')">
+        <div class="v-card-l">
+          <div class="v-name">5. 拓野（文字）</div>
+          <div class="v-desc" id="vDesc_ty">小卷・白蝦・魷魚肉・花枝漿（4項）</div>
+        </div>
+        <span class="v-badge empty" id="vBadge_ty">0 項</span>
       </button>
     </div>
   </div>
@@ -157,7 +172,7 @@ body{margin:0;padding:0;font-family:-apple-system,"PingFang TC","Microsoft Jheng
   </div>
   <div class="scr-ft">
     <button type="button" class="ab gy" id="revBackBtn" onclick="closeReview()"></button>
-    <button type="button" class="ab nx" id="revImgBtn" onclick="makeImage()"></button>
+    <button type="button" class="ab nx" id="revImgBtn" onclick="makeOutput()"></button>
   </div>
 </div>
 
@@ -171,6 +186,19 @@ body{margin:0;padding:0;font-family:-apple-system,"PingFang TC","Microsoft Jheng
     <button type="button" class="ab gy" id="imgBackBtn" onclick="closeImg()"></button>
     <button type="button" class="ab cp" id="imgCopyBtn" onclick="copyOrderImg()">複製圖片</button>
     <button type="button" class="ab nx" id="imgDoneBtn" onclick="finishOrder()"></button>
+  </div>
+</div>
+
+<div class="scr" id="txtScr">
+  <div class="scr-hd"><h2 id="txtTitle"></h2></div>
+  <div class="scr-bd">
+    <div class="tip-box" id="txtTip"></div>
+    <textarea class="txt-out" id="outTxt" readonly></textarea>
+  </div>
+  <div class="scr-ft">
+    <button type="button" class="ab gy" id="txtBackBtn" onclick="closeTxt()"></button>
+    <button type="button" class="ab cp" id="txtCopyBtn" onclick="copyOrderTxt()">複製文字</button>
+    <button type="button" class="ab nx" id="txtDoneBtn" onclick="finishOrder()"></button>
   </div>
 </div>
 
@@ -313,6 +341,31 @@ var VENDORS={
       [30,"王子麵(箱)","Mì Prince (thùng)","箱","thùng"],
       [31,"冬粉","Miến (bún tàu)","包","bịch"]
     ]
+  },
+  "tw":{
+    "title":"天味 訂貨單",
+    "sub":"寶神（信義松隆店）純文字輸出",
+    "footer":"",
+    "hasUnit":true,
+    "output":"text",
+    "items":[
+      [0,"鯛魚片","Phi lê cá điêu hồng","件","kiện"],
+      [1,"扇貝","Sò điệp","包","bịch"],
+      [2,"貴妃鮑","Bào ngư quý phi","件","kiện"]
+    ]
+  },
+  "ty":{
+    "title":"拓野 訂貨單",
+    "sub":"寶神（信義松隆店）純文字輸出",
+    "footer":"",
+    "hasUnit":true,
+    "output":"text",
+    "items":[
+      [0,"小卷","Mực ống nhỏ","盒","hộp"],
+      [1,"50/60白蝦","Tôm thẻ trắng 50/60","件","kiện"],
+      [2,"魷魚肉","Thịt mực","件","kiện"],
+      [3,"花枝漿","Chả mực tươi","件","kiện"]
+    ]
   }
 };
 
@@ -326,8 +379,8 @@ var lang=lsGet('bs_lang','zh'),curV=null,flt=false,st={},SIZES=[1,1.5,1.8],szIdx
 if(isNaN(szIdx)||szIdx<0||szIdx>=SIZES.length)szIdx=0;
 
 var T={
-  zh:{homeTitle:'寶神松隆店 叫貨系統',homeSub:'請選擇要叫貨的廠商',langBtn:'Tiếng Việt',backHome:'← 廠商',search:'搜尋品項...',flt:'只看已選',chNm:'品項',chQt:'數量',chUn:'單位',clr:'清空',next:'下一步：確認明細',splitAdd:'+ 分裝',splitPart:'第 {n} 筆',splitDel:'✕',revTitle:'確認訂單明細',revCount:'共 {n} 項',revBack:'← 返回修改',revImg:'產生訂貨單圖片',imgTitle:'訂貨單圖片預覽',imgTip:'點下方「複製圖片」即可直接貼到 LINE 傳給廠商。',imgBack:'← 返回明細',imgCopy:'複製圖片',imgDone:'完成（清空並回首頁）',badge:'{n} 項',empty:'尚未選擇任何品項',cleared:'已清空',clrConfirm:'確定清空「{v}」？',doneConfirm:'確認完成並清空「{v}」？',vDesc:{hx:'生鮮蔬菜・火鍋料・菇類（48項）',hy:'清潔用品・紙品・包材（26項）',cs:'乾貨調味・耐熱袋・白米（32項）'}},
-  vi:{homeTitle:'Hệ thống đặt hàng 寶神',homeSub:'Chọn nhà cung cấp',langBtn:'中文',backHome:'← NCC',search:'Tìm sản phẩm...',flt:'Đã chọn',chNm:'Sản phẩm',chQt:'Số lượng',chUn:'Đơn vị',clr:'Xóa hết',next:'Tiếp theo: Xác nhận',splitAdd:'+ Chia gói',splitPart:'Phần {n}',splitDel:'✕',revTitle:'Xác nhận đơn hàng',revCount:'Tổng {n} món',revBack:'← Sửa lại',revImg:'Tạo ảnh đơn hàng',imgTitle:'Xem trước ảnh',imgTip:'Nhấn nút "Sao chép ảnh" để dán gửi LINE.',imgBack:'← Quay lại',imgCopy:'Sao chép ảnh',imgDone:'Hoàn tất',badge:'{n} món',empty:'Chưa chọn',cleared:'Đã xóa',clrConfirm:'Xóa "{v}"?',doneConfirm:'Hoàn tất và xóa "{v}"?',vDesc:{hx:'Rau củ・Đồ lẩu・Nấm (48)',hy:'Vệ sinh・Giấy・Bao bì (26)',cs:'Gia vị・Túi nhiệt・Gạo (32)'}}
+  zh:{homeTitle:'寶神松隆店 叫貨系統',homeSub:'請選擇要叫貨的廠商',langBtn:'Tiếng Việt',backHome:'← 廠商',search:'搜尋品項...',flt:'只看已選',chNm:'品項',chQt:'數量',chUn:'單位',clr:'清空',next:'下一步：確認明細',splitAdd:'+ 分裝',splitPart:'第 {n} 筆',splitDel:'✕',revTitle:'確認訂單明細',revCount:'共 {n} 項',revBack:'← 返回修改',revImg:'產生訂貨單圖片',revTxt:'產生訂貨單文字',imgTitle:'訂貨單圖片預覽',imgTip:'點下方「複製圖片」即可直接貼到 LINE 傳給廠商。',imgBack:'← 返回明細',imgCopy:'複製圖片',txtTitle:'訂貨單文字預覽',txtTip:'點下方「複製文字」即可直接貼到 LINE 傳給廠商。',txtBack:'← 返回明細',txtCopy:'複製文字',imgDone:'完成（清空並回首頁）',badge:'{n} 項',empty:'尚未選擇任何品項',cleared:'已清空',clrConfirm:'確定清空「{v}」？',doneConfirm:'確認完成並清空「{v}」？',vDesc:{hx:'生鮮蔬菜・火鍋料・菇類（48項）',hy:'清潔用品・紙品・包材（26項）',cs:'乾貨調味・耐熱袋・白米（32項）',tw:'鯛魚片・扇貝・貴妃鮑（3項）',ty:'小卷・白蝦・魷魚肉・花枝漿（4項）'}},
+  vi:{homeTitle:'Hệ thống đặt hàng 寶神',homeSub:'Chọn nhà cung cấp',langBtn:'中文',backHome:'← NCC',search:'Tìm sản phẩm...',flt:'Đã chọn',chNm:'Sản phẩm',chQt:'Số lượng',chUn:'Đơn vị',clr:'Xóa hết',next:'Tiếp theo: Xác nhận',splitAdd:'+ Chia gói',splitPart:'Phần {n}',splitDel:'✕',revTitle:'Xác nhận đơn hàng',revCount:'Tổng {n} món',revBack:'← Sửa lại',revImg:'Tạo ảnh đơn hàng',revTxt:'Tạo văn bản đơn hàng',imgTitle:'Xem trước ảnh',imgTip:'Nhấn nút "Sao chép ảnh" để dán gửi LINE.',imgBack:'← Quay lại',imgCopy:'Sao chép ảnh',txtTitle:'Xem trước văn bản',txtTip:'Nhấn nút "Sao chép văn bản" để dán gửi LINE.',txtBack:'← Quay lại',txtCopy:'Sao chép văn bản',imgDone:'Hoàn tất',badge:'{n} món',empty:'Chưa chọn',cleared:'Đã xóa',clrConfirm:'Xóa "{v}"?',doneConfirm:'Hoàn tất và xóa "{v}"?',vDesc:{hx:'Rau củ・Đồ lẩu・Nấm (48)',hy:'Vệ sinh・Giấy・Bao bì (26)',cs:'Gia vị・Túi nhiệt・Gạo (32)',tw:'Cá điêu hồng・Sò điệp・Bào ngư (3)',ty:'Mực ống・Tôm thẻ・Thịt mực・Chả mực (4)'}}
 };
 
 function tr(k){return(T[lang]&&T[lang][k])||T.zh[k]||k}
@@ -382,13 +435,18 @@ function applyTexts(){
   document.getElementById('nextBtn').textContent=tr('next');
   document.getElementById('revTitle').textContent=tr('revTitle');
   document.getElementById('revBackBtn').textContent=tr('revBack');
-  document.getElementById('revImgBtn').textContent=tr('revImg');
+  document.getElementById('revImgBtn').textContent=(curV&&VENDORS[curV].output==='text')?tr('revTxt'):tr('revImg');
   document.getElementById('imgTitle').textContent=tr('imgTitle');
   document.getElementById('imgTip').textContent=tr('imgTip');
   document.getElementById('imgBackBtn').textContent=tr('imgBack');
   document.getElementById('imgCopyBtn').textContent=tr('imgCopy');
   document.getElementById('imgDoneBtn').textContent=tr('imgDone');
-  ['hx','hy','cs'].forEach(function(vid){
+  document.getElementById('txtTitle').textContent=tr('txtTitle');
+  document.getElementById('txtTip').textContent=tr('txtTip');
+  document.getElementById('txtBackBtn').textContent=tr('txtBack');
+  document.getElementById('txtCopyBtn').textContent=tr('txtCopy');
+  document.getElementById('txtDoneBtn').textContent=tr('imgDone');
+  ['hx','hy','cs','tw','ty'].forEach(function(vid){
     document.getElementById('vDesc_'+vid).textContent=tr('vDesc')[vid];
     var c=selectedCount(vid),b=document.getElementById('vBadge_'+vid);
     b.textContent=tr('badge').replace('{n}',c);
@@ -406,6 +464,7 @@ function openVendor(vid){
   document.getElementById('vSub').textContent=v.sub;
   document.getElementById('vFt').textContent=v.footer||'';
   document.getElementById('orderView').classList.toggle('no-unit',!v.hasUnit);
+  document.getElementById('revImgBtn').textContent=v.output==='text'?tr('revTxt'):tr('revImg');
   document.getElementById('homeScr').style.display='none';
   document.getElementById('orderView').classList.add('open');
   window.scrollTo(0,0);rnd();
@@ -442,7 +501,14 @@ function rnd(){
 }
 
 function clr(){if(!curV||!confirm(tr('clrConfirm').replace('{v}',VENDORS[curV].title)))return;st[curV]={};saveState(curV);applyTexts();rnd();toast(tr('cleared'))}
-function openReview(){if(!curV)return;if(selectedCount(curV)===0){toast(tr('empty'));return}document.getElementById('revBdWrap').classList.toggle('no-unit',!VENDORS[curV].hasUnit);renderReview();document.getElementById('revScr').classList.add('open')}
+function openReview(){
+  if(!curV)return;
+  if(selectedCount(curV)===0){toast(tr('empty'));return}
+  document.getElementById('revBdWrap').classList.toggle('no-unit',!VENDORS[curV].hasUnit);
+  document.getElementById('revImgBtn').textContent=VENDORS[curV].output==='text'?tr('revTxt'):tr('revImg');
+  renderReview();
+  document.getElementById('revScr').classList.add('open');
+}
 function closeReview(){document.getElementById('revScr').classList.remove('open')}
 
 function renderReview(){
@@ -461,13 +527,51 @@ function renderReview(){
 }
 
 function closeImg(){document.getElementById('imgScr').classList.remove('open')}
-function finishOrder(){if(!curV||!confirm(tr('doneConfirm').replace('{v}',VENDORS[curV].title)))return;st[curV]={};saveState(curV);closeImg();closeReview();goHome()}
+function closeTxt(){document.getElementById('txtScr').classList.remove('open')}
+function finishOrder(){if(!curV||!confirm(tr('doneConfirm').replace('{v}',VENDORS[curV].title)))return;st[curV]={};saveState(curV);closeImg();closeTxt();closeReview();goHome()}
+
+function makeOutput(){
+  if(!curV)return;
+  var v=VENDORS[curV];
+  if(v.output==='text'){
+    var lines=[];
+    for(var i=0;i<v.items.length;i++){
+      var p=getPositiveArr(curV,i);
+      if(!p.length)continue;
+      var it=v.items[i];
+      lines.push(it[1]+p.join('+')+it[3]);
+    }
+    var txt='你好寶神信義松隆店\n\n'+lines.join('\n')+'\n謝謝';
+    document.getElementById('outTxt').value=txt;
+    document.getElementById('txtScr').classList.add('open');
+  }else{
+    makeImage();
+  }
+}
+
+async function copyOrderTxt(){
+  var el=document.getElementById('outTxt');
+  if(!el||!el.value){toast('尚未產生文字');return;}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(el.value);
+      toast(lang==='vi'?'Đã sao chép văn bản':'已複製文字，可直接貼到 LINE');
+      return;
+    }
+  }catch(e){}
+  el.select();
+  el.setSelectionRange(0,99999);
+  try{
+    var ok=document.execCommand('copy');
+    if(ok){toast(lang==='vi'?'Đã sao chép văn bản':'已複製文字，可直接貼到 LINE');return;}
+  }catch(e){}
+  toast('請全選上方文字後點「拷貝」');
+}
 
 async function copyOrderImg(){
   var img=document.getElementById('outImg');
   if(!img||!img.src){toast('尚未產生圖片');return;}
   try{
-    // 把圖片轉成 Blob Promise（不中斷 Safari 的點擊授權）
     var getBlob=function(){
       return new Promise(function(resolve,reject){
         var c=document.createElement('canvas');
@@ -478,16 +582,12 @@ async function copyOrderImg(){
         c.toBlob(function(b){b?resolve(b):reject(new Error('toBlob failed'));},'image/png');
       });
     };
-
-    // 1. 直接一鍵複製圖片到剪貼簿（針對 iOS Safari 優化寫法）
     if(navigator.clipboard&&window.ClipboardItem&&window.isSecureContext){
       var item=new ClipboardItem({'image/png':getBlob()});
       await navigator.clipboard.write([item]);
       toast(lang==='vi'?'Đã sao chép ảnh':'已複製圖片，可直接貼到 LINE');
       return;
     }
-
-    // 2. 備援：呼叫 iPhone 分享選單
     var blob=await getBlob();
     var file=new File([blob],'order.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){
